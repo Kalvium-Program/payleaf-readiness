@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayLeaf — Readiness Demo</title>
+<style>body{font:17px/1.6 system-ui;background:#eff6ff;color:#172554;margin:0}main{max-width:780px;margin:40px auto;padding:24px;background:white;border-radius:16px}label{display:block;margin:12px 0}input,button{font:inherit;padding:10px;border:1px solid #94a3b8;border-radius:6px}button{cursor:pointer;background:#1e40af;color:white}aside{background:#fef3c7;padding:16px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #ddd}[hidden]{display:none!important}.tools{display:flex;gap:12px;flex-wrap:wrap}</style>
+</head>
+<body><main>
+<h1>PayLeaf Readiness</h1>
+<aside><strong>Simulation only.</strong> No real accounts or payments. Do not enter personal information. This browser-only edition has no server or database backend. Records stay in this browser's local storage. Login demonstrates navigation, not real authentication.</aside>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="login"><h2>Demo sign-in</h2><p>Fictional username: <code>alice</code> · Demo password: <code>practice-only</code></p>
+<form id="loginForm"><label>Demo username <input id="username" required autocomplete="off"></label><label>Demo password <input id="password" type="password" required autocomplete="off"></label><button>Sign in</button></form></section>
+<section id="dashboard" hidden><h2>Alice's dashboard</h2><p>Use only built-in fictional recipient and test amounts.</p>
+<form id="paymentForm"><label>Recipient <input value="Campus Demo Store" readonly></label><label>Test amount (demo credits) <input id="amount" type="number" min="1" max="100" step="1" value="10" required></label><button>Record simulated payment</button></form>
+<h3>Recorded payments</h3><table><thead><tr><th>Reference</th><th>Recipient</th><th>Credits</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="tools"><button id="logout" type="button">Sign out</button><button id="reset" type="button">Reset this browser's demo records</button></p></section>
+<h2>Understand the flow</h2><p>Full course application: Browser → Application → Database; results return through Application → Browser.</p><p>This readiness edition instead runs application logic inside your browser and uses localStorage as a stand-in for persistent storage. It does not prove a backend or database connection works. Later backend labs need the separate course starter.</p>
+</main>
+<script>
+'use strict';
+const key='payleaf-readiness-v1';
+const el=id=>document.getElementById(id);
+let records=[];
+try { const value=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(value)) records=value.filter(r=>r && typeof r.id==='string' && Number.isInteger(r.amount) && r.amount>=1 && r.amount<=100); } catch { el('status').textContent='Storage unavailable or unreadable. Reset demo records or allow site storage; persistence check cannot pass yet.'; }
+function render(){el('rows').replaceChildren();for(const r of records){const tr=document.createElement('tr');for(const value of [r.id,'Campus Demo Store',r.amount]){const td=document.createElement('td');td.textContent=String(value);tr.append(td);}el('rows').append(tr);}}
+el('loginForm').addEventListener('submit',e=>{e.preventDefault();if(el('username').value==='alice' && el('password').value==='practice-only'){el('login').hidden=true;el('dashboard').hidden=false;el('password').value='';el('status').textContent='Signed in as fictional alice.';render();}else el('status').textContent='Use the published fictional demo credentials. Never use a real password.';});
+el('paymentForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number(el('amount').value);if(!Number.isInteger(amount)||amount<1||amount>100)return;const next=[...records,{id:'SIM-'+Date.now()+'-'+Math.random().toString(16).slice(2,8),amount}];try{localStorage.setItem(key,JSON.stringify(next));records=next;render();el('status').textContent='Simulated payment saved. Match its reference and amount below.';}catch{el('status').textContent='Could not save payment. Allow site storage or use another approved browser. No success recorded.';}});
+el('logout').addEventListener('click',()=>{el('dashboard').hidden=true;el('login').hidden=false;el('status').textContent='Signed out. Demo records remain in this browser.';});
+el('reset').addEventListener('click',()=>{if(!confirm('Delete only PayLeaf readiness records in this browser? This cannot be undone.'))return;try{localStorage.removeItem(key);records=[];render();el('status').textContent='Demo records reset.';}catch{el('status').textContent='Reset failed: browser storage unavailable.';}});
+</script></body></html>
