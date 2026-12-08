@@ -1,0 +1,16 @@
+# Local environments and generated build artifacts
+.build-venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+
+# Local records and private configuration
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
