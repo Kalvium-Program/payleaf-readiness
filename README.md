@@ -10,16 +10,11 @@ No installation or account registration required. JavaScript and browser site st
 
 ### Fictional demo sign-in
 
-| Field | Value |
-|---|---|
-| Username | `alice` |
-| Password | `practice-only` |
-
-These values are intentionally public. Login demonstrates navigation, **not secure authentication**. Never enter real passwords, personal information or payment details.
+Use the hosted-preview credentials supplied in the course lesson. Passwords are not displayed in the website's interface. This is still browser-only simulation code: removing a visible password does not create secure authentication or make client-side credentials secret. Never enter real passwords, personal information or payment details.
 
 ### Try the interface
 
-1. Open the live site and select **Enter workspace** after entering the fictional credentials.
+1. Open the live site and select **Enter workspace** after entering the hosted-preview credentials from the lesson.
 2. Use the fixed fictional recipient, Campus Demo Store.
 3. Enter 1–100 whole demo credits and select **Record practice payment**.
 4. Confirm the amount and reference in Payment activity. Summary cards update automatically.
@@ -34,7 +29,7 @@ These values are intentionally public. Login demonstrates navigation, **not secu
 - Newest-first activity table, references and a first-use empty state.
 - Browser-storage failure messages; failed saves are not reported as successful.
 - Explicit labels, keyboard focus styles, live status messages and mobile layouts.
-- Conceptual request-flow reference and explanation of simulation limitations.
+- Focused payment interface without course labels, visible password hints or request-flow teaching sections. Architecture explanations and account guidance are in the course lesson.
 - No external fonts, scripts, analytics or UI framework dependencies.
 
 Existing readiness records remain compatible: the storage key is still `payleaf-readiness-v1`.
