@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 338" role="img" aria-labelledby="t d">
+<title id="t">Where Linux shows special permission bits</title><desc id="d">The owner execute position shows s in a SUID example, the group execute position shows s in a SGID directory, and the others execute position shows t in a sticky directory.</desc>
+<rect width="760" height="338" rx="18" fill="#f1f5f9"/><g font-family="Arial,sans-serif" fill="#182b42">
+<text x="34" y="45" font-size="25" font-weight="bold">Special bits in a permission listing</text><text x="34" y="73" font-size="16" fill="#465b70">Read the highlighted execute position in each row.</text>
+<rect x="34" y="95" width="692" height="61" rx="8" fill="#ffffff"/><rect x="34" y="162" width="692" height="61" rx="8" fill="#ffffff"/><rect x="34" y="229" width="692" height="61" rx="8" fill="#ffffff"/>
+<g font-size="19" font-weight="bold"><text x="53" y="133">SUID</text><text x="53" y="200">SGID</text><text x="53" y="267">Sticky</text></g>
+<rect x="217" y="107" width="29" height="36" rx="6" fill="#dcecff"/><rect x="268" y="174" width="29" height="36" rx="6" fill="#dcecff"/><rect x="319" y="241" width="29" height="36" rx="6" fill="#dcecff"/>
+<g font-family="monospace" font-size="28" textLength="170"><text x="181" y="134" textLength="170">-rwsr-xr-x</text><text x="181" y="201" textLength="170">drwxrws---</text><text x="181" y="268" textLength="170">drwxrwxrwt</text></g><g font-size="18"><text x="385" y="133">Owner execute position</text><text x="385" y="200">Group execute position</text><text x="385" y="267">Others execute position</text></g>
+<text x="34" y="320" font-size="16" fill="#465b70">Uppercase S or T: the special bit is set, but the execute bit is off.</text></g></svg>
