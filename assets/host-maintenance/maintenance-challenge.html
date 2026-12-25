@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayLeaf Maintenance Challenge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4ff;color:#172f48;font:16px/1.5 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:1rem}header,fieldset,.actions,#result{background:#fff;border:1px solid #b6cde6;border-radius:12px;padding:1rem;margin:0 0 1rem}h1,h2,p{margin:.25rem 0 .6rem}h1{font-size:clamp(1.45rem,5vw,2rem)}legend{font-weight:750;color:#173e66;padding:0 .3rem}label{display:flex;align-items:flex-start;gap:.55rem;padding:.38rem;border-radius:6px;cursor:pointer}label:hover{background:#edf4ff}input{margin-top:.33em;accent-color:#185786}.badge{display:inline-block;background:#def5e9;color:#134a35;font-weight:750;padding:.3rem .65rem;border-radius:6px}button{font:inherit;color:#fff;background:#1b527d;border:1px solid #1b527d;border-radius:7px;padding:.42rem .75rem;cursor:pointer;margin:.2rem .35rem .2rem 0}button.secondary{background:#fff;color:#1b527d}:focus-visible{outline:3px solid #205f9a;outline-offset:3px}.muted{color:#395670}.ok{color:#14513b}.retry{color:#8a3f17}li{margin:.45rem 0}#result{scroll-margin:1rem}code{font-size:.92em}
+</style>
+</head>
+<body><main>
+<header><h1>PayLeaf Maintenance Challenge</h1><p><strong>Ticket:</strong> PL-M07 · <strong>Host:</strong> training-host-07</p><p class="muted">Fictional evidence only. No accounts, real host changes or network tests.</p></header>
+<form id="challenge">
+<fieldset><legend>1. Keep administrator access</legend><p>The original session is open. The approved key has not yet been tested. Which plan provides evidence it is safe to close this part of the ticket?</p>
+<label><input type="radio" name="ssh" value="syntax" required> Rely on the configuration syntax check and close the ticket.</label>
+<label><input type="radio" name="ssh" value="fresh"> Keep the original session open, test a second approved key session, then verify fresh key access and refused methods after the change.</label>
+<label><input type="radio" name="ssh" value="old"> Apply the change and use the original session as proof new logins work.</label></fieldset>
+<fieldset><legend>2. Confirm the patch is active</legend><p>The fixed package is installed, but the service start time predates the update. What evidence is still needed?</p>
+<label><input type="radio" name="patch" value="package" required> The same package version displayed again.</label>
+<label><input type="radio" name="patch" value="status"> A green service status from before maintenance.</label>
+<label><input type="radio" name="patch" value="running"> The updated service is active after a simulated restart and passes a normal health check.</label></fieldset>
+<fieldset><legend>3. Prove the test log reached the collector</legend><p>The host records <code>TRAINING-42</code> at <code>10:15 UTC</code>. Which collector record proves this specific event arrived?</p>
+<label><input type="radio" name="log" value="wrong-host" required> TRAINING-42 · training-host-09 · 10:15 UTC</label>
+<label><input type="radio" name="log" value="match"> TRAINING-42 · training-host-07 · 10:15 UTC</label>
+<label><input type="radio" name="log" value="wrong-event"> TRAINING-41 · training-host-07 · 10:15 UTC</label></fieldset>
+<div class="actions"><button type="submit">Check my decisions</button><button type="reset" class="secondary">Start over</button></div>
+</form>
+<section id="result" tabindex="-1" aria-live="polite" hidden></section>
+<noscript>Enable JavaScript in your browser to check your answers and generate the completion card.</noscript>
+</main><script>
+const form=document.getElementById('challenge');
+const result=document.getElementById('result');
+const checks=[
+ ['ssh','fresh','SSH','A-01 / A-02 · Second approved key session verified. Fresh approved key login passed; root, password and keyboard-interactive logins were refused.','A syntax check or an existing session cannot prove a fresh login will work.'],
+ ['patch','running','Patch','P-01 / P-02 · Fixed package installed; updated service active and healthy after a simulated restart.','Package installation or an old status does not establish that the updated service is running now.'],
+ ['log','match','Log delivery','L-01 / L-02 · TRAINING-42 · training-host-07 · 10:15 UTC matched at the collector.','Match all three: event marker, host and event time.']
+];
+function clearResult(){result.hidden=true;result.replaceChildren();}
+form.addEventListener('change',clearResult);
+form.addEventListener('reset',clearResult);
+form.addEventListener('submit',e=>{
+ e.preventDefault();const choices=new FormData(form);const outcomes=checks.map(([name,key])=>choices.get(name)===key);const score=outcomes.filter(Boolean).length;
+ result.replaceChildren();const heading=document.createElement('h2');heading.textContent=score===3?'Maintenance window complete':'Review your choices';result.append(heading);
+ const status=document.createElement('p');status.className=score===3?'badge':'retry';status.textContent=`${score} of 3 checks passed · Ticket PL-M07`;result.append(status);
+ const list=document.createElement('ul');for(const [i,[,,label,proof,hint]] of checks.entries()){const item=document.createElement('li');item.className=outcomes[i]?'ok':'retry';item.textContent=`${label} — ${outcomes[i]?'PASS: '+proof:'TRY AGAIN: '+hint}`;list.append(item);}result.append(list);
+ const next=document.createElement('p');next.className='muted';next.textContent=score===3?'Screenshot this full completion card for your PDF.':'Change any answer marked TRY AGAIN and check again.';result.append(next);result.hidden=false;result.focus();
+});
+</script></body>
+</html>
