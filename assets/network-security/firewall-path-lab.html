@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayLeaf Firewall Path Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf5ff;color:#173652;font:16px/1.45 system-ui}main{max-width:780px;margin:auto;padding:16px}header,section{background:white;border:1px solid #b6d0e8;border-radius:12px;padding:1rem;margin-bottom:1rem}h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(1.4rem,5vw,2rem)}h2{font-size:1.15rem}select,button{font:inherit;padding:.42rem .65rem;border:1px solid #37678e;border-radius:6px}button{background:#205780;color:white;cursor:pointer;margin:.65rem .35rem 0 0}button:focus-visible,select:focus-visible{outline:3px solid #197abc;outline-offset:2px}label{display:inline-block;margin:.35rem .35rem 0 0}.secondary{background:white;color:#205780}.pass{color:#195640}.retry{color:#8b3b19}.badge{display:inline-block;background:#e0f5e9;border-radius:6px;padding:.35rem .65rem;font-weight:750}li{margin:.38rem 0}#results{scroll-margin:1rem}.muted{color:#425f79}
+</style>
+<main>
+<header><h1>PayLeaf Firewall Path Lab</h1><p><strong>Ticket PL-F10</strong> · Close the database shortcut without breaking checkout.</p><p class="muted">Fictional browser simulation. No packets are sent and no firewall settings change.</p></header>
+<section><h2>1. Repair the database rule</h2><p><strong>Rule 1:</strong> Allow Web → Application on TCP 8443. Keep this rule.</p><p><strong>Rule 2:</strong> Allow the source below to initiate a connection to Database on TCP 5432. Only the tier that needs to talk to the database should be allowed.</p><label for="source">Rule 2 source</label><select id="source"><option value="any">Any service zone</option><option value="web">Web</option><option value="app">Application</option></select><p><strong>Default:</strong> Deny unmatched new connections.</p><button id="test" type="button">Run path checks</button><button id="reset" class="secondary" type="button">Reset</button></section>
+<section id="results" tabindex="-1" hidden aria-live="polite"><h2 id="heading"></h2><p id="score"></p><ul id="paths"></ul><p id="next"></p></section>
+<noscript>Enable JavaScript to run the simulated checks.</noscript>
+</main>
+<script>
+const get=id=>document.getElementById(id);const source=get('source');const result=get('results');
+const paths=[['Web → Application · TCP 8443','web','app',8443,true],['Application → Database · TCP 5432','app','db',5432,true],['Web → Database · TCP 5432','web','db',5432,false]];
+function evaluate(from,to,port){if(from==='web'&&to==='app'&&port===8443)return [true,'Rule 1'];if(to==='db'&&port===5432&&(source.value==='any'||from===source.value))return [true,'Rule 2'];return [false,'default deny'];}
+source.onchange=()=>{result.hidden=true;};
+get('reset').onclick=()=>{source.selectedIndex=0;result.hidden=true;source.focus();};
+get('test').onclick=()=>{let score=0;get('paths').replaceChildren();for(const [label,from,to,port,expected] of paths){const [allowed,rule]=evaluate(from,to,port);const pass=allowed===expected;score+=Number(pass);const item=document.createElement('li');item.className=pass?'pass':'retry';item.textContent=`${pass?'PASS':'RETRY'} · ${label}: ${allowed?'Allowed':'Blocked'} by ${rule}${pass?'':` (expected ${expected?'allowed':'blocked'})`}.`;get('paths').append(item);}const done=score===3;get('heading').textContent=done?'Firewall review complete':'Review the database rule';get('score').className=done?'badge':'retry';get('score').textContent=`${score} of 3 checks passed · PL-F10`;get('next').textContent=done?'Screenshot this whole results card for your PDF.':'Keep the application’s database connection working, but block the direct path from Web. Change Rule 2 and rerun the checks.';result.hidden=false;result.focus();};
+</script>
+</html>
