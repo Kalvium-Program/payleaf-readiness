@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">Three incidents, different defensive decisions</title>
+<desc id="desc">Heartbleed concerns memory boundaries, Mirai and Dyn concern device credentials and DNS availability, and WannaCry concerns patch deployment and restricted spread.</desc>
+<rect width="760" height="330" rx="14" fill="#f0f6ff"/>
+<g font-family="Arial,sans-serif" fill="#17283e">
+<text x="380" y="38" text-anchor="middle" font-size="21" font-weight="bold">PayLeaf incident review</text>
+<g stroke="#c1d8ee" fill="white"><rect x="22" y="62" width="228" height="196" rx="10"/><rect x="266" y="62" width="228" height="196" rx="10"/><rect x="510" y="62" width="228" height="196" rx="10"/></g>
+<g font-size="20" font-weight="bold" text-anchor="middle"><text x="136" y="99">Heartbleed</text><text x="380" y="99">Mirai / Dyn</text><text x="624" y="99">WannaCry</text></g>
+<g font-size="16" text-anchor="middle"><text x="136" y="130">2014</text><text x="380" y="130">2016</text><text x="624" y="130">2017</text><text x="136" y="165">Memory disclosure</text><text x="380" y="165">DNS disruption</text><text x="624" y="165">Ransomware + spread</text></g>
+<g font-size="15" text-anchor="middle" fill="#1c4166"><text x="136" y="207">Correct unsafe handling</text><text x="136" y="232">Verify deployed update</text><text x="380" y="207">Secure IoT devices</text><text x="380" y="232">Plan availability defence</text><text x="624" y="207">Verify patch deployment</text><text x="624" y="232">Restrict spread paths</text></g>
+<text x="380" y="299" text-anchor="middle" font-size="18" font-weight="bold">Evidence → cause → control → limitation</text>
+</g></svg>

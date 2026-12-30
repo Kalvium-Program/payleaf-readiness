@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence Packet: Heartbleed, Mirai/Dyn and WannaCry</title><style>body{margin:0;background:#f0f6ff;color:#17283e;font:17px/1.75 system-ui,sans-serif}main{max-width:960px;margin:24px auto;padding:clamp(18px,4vw,40px);background:white;border-radius:14px}a{color:#185b99}h1,h2,h3{line-height:1.3}h2{margin-top:2em}.table{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c1d8ee;padding:12px;text-align:left;vertical-align:top}th{background:#e4f0ff}nav{display:flex;gap:18px;flex-wrap:wrap}@media print{body{background:white}main{margin:0;padding:0}nav{display:none}}</style></head><body><main><nav><a href="evidence-packet.html">Evidence packet</a><a href="assignment.html">Assignment</a><a href="answer-template.md" download>Download answer template</a></nav><h1>Evidence Packet: Heartbleed, Mirai/Dyn and WannaCry</h1>
+<h2>How to Use This Packet</h2>
+<p>These numbered excerpts are <strong>short instructional paraphrases</strong>, not verbatim quotations. Cite their IDs, such as [H1] or [W2, W4]. Sources were retrieved and the statements below checked against their page text during authoring. Verification here means source fidelity, not independent forensic verification of every historical claim. Source links are for provenance; no external reading is required.</p>
+<p>Do not treat a description of possible harm as proof of actual loss at a named organisation. Distinguish source-reported findings, your interpretation and unresolved questions. Control recommendations may be your reasoned application of Module 2; label them accordingly.</p>
+<h2>Heartbleed — 2014</h2>
+<h3>H1 — Missing check and potential consequence</h3>
+<p>OpenSSL reported a missing bounds check in TLS heartbeat handling that could reveal up to 64 KB of memory to a connected client or server. The advisory identifies this as a TLS heartbeat read overrun, CVE-2014-0160.</p>
+<p><strong>Source:</strong> OpenSSL, *OpenSSL Security Advisory [07 Apr 2014]*, 7 April 2014, “TLS heartbeat read overrun” section.</p>
+<p><strong>URL:</strong> https://openssl-library.org/news/secadv/20140407.txt</p>
+<p><strong>Evidence boundary:</strong> Establishes a defect and possible memory disclosure. Does not establish that every affected deployment was exploited or identify secrets actually lost.</p>
+<h3>H2 — Affected software and historical remediation</h3>
+<p>The same advisory identifies affected OpenSSL 1.0.1 and 1.0.2-beta releases, including 1.0.1f and 1.0.2-beta1. It advises affected users to upgrade to 1.0.1g and says the 1.0.2 branch will be fixed in beta2.</p>
+<p><strong>Source:</strong> OpenSSL advisory above, affected-release and upgrade paragraphs.</p>
+<p><strong>URL:</strong> https://openssl-library.org/news/secadv/20140407.txt</p>
+<p><strong>Evidence boundary:</strong> These are historical version details, not recommendations to install obsolete software today. Current deployments should use supported, vendor-maintained versions and current security guidance.</p>
+<h2>Mirai/Dyn — 2016</h2>
+<h3>M1 — Device recruitment</h3>
+<p>CISA describes Mirai scanning for vulnerable IoT devices and using common default usernames and passwords to gain access. Infected devices can then participate in botnet attacks. The advisory describes weak device security as enabling large-scale recruitment.</p>
+<p><strong>Source:</strong> CISA/US-CERT, *Heightened DDoS Threat Posed by Mirai and Other Botnets*, initial release 14 October 2016; updated 17 October 2017, description section.</p>
+<p><strong>URL:</strong> https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets</p>
+<p><strong>Evidence boundary:</strong> Do not generalise this mechanism to every later Mirai-derived variant. The advisory also discusses later attacks using other device weaknesses.</p>
+<h3>M2 — Dyn dependency impact</h3>
+<p>A retrospective analysis describes a 21 October 2016 DDoS attack by a Mirai variant against DNS provider Dyn. Disruption of Dyn&#x27;s name-resolution service prevented users from accessing multiple dependent sites, including GitHub, Netflix and Twitter.</p>
+<p><strong>Source:</strong> Cloudflare, *Inside Mirai: the infamous IoT botnet — a retrospective analysis*, 14 December 2017, discussion of the Dyn attack.</p>
+<p><strong>URL:</strong> https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis/</p>
+<p><strong>Evidence boundary:</strong> This is a retrospective analysis, not logs supplied by each affected site. It supports a DNS availability dependency, not compromise of every dependent application. Use this specific passage; other parts of the article include broader interpretation not needed here.</p>
+<h3>M3 — Device remediation and its limit</h3>
+<p>CISA advises disconnecting an infected device, rebooting while disconnected and changing its default password before reconnecting. It warns that reconnecting before changing the password can permit rapid reinfection. It also recommends applying available device security patches.</p>
+<p><strong>Source:</strong> CISA/US-CERT Mirai advisory above, solution and prevention guidance.</p>
+<p><strong>URL:</strong> https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets</p>
+<p><strong>Evidence boundary:</strong> Device cleanup does not establish that an external DDoS threat has ended. Reboot alone leaves the described credential weakness unresolved. Modern or persistent variants may need vendor-specific recovery; this is historical case evidence, not a universal cleanup procedure.</p>
+<h2>WannaCry — 2017</h2>
+<h3>W1 — Vulnerability and update timing</h3>
+<p>Microsoft published MS17-010 on 14 March 2017. The bulletin describes vulnerabilities in Windows SMBv1, including remote code execution vulnerabilities, and says the update corrects how SMBv1 handles certain requests.</p>
+<p><strong>Source:</strong> Microsoft, *Microsoft Security Bulletin MS17-010 — Critical*, published 14 March 2017, executive summary and vulnerability information.</p>
+<p><strong>URL:</strong> https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010</p>
+<p><strong>Evidence boundary:</strong> A published fix is not evidence that any particular host installed it. The bulletin covers several vulnerabilities; avoid treating every entry as the same flaw.</p>
+<h3>W2 — Propagation and defensive guidance</h3>
+<p>CISA&#x27;s WannaCry analysis identifies propagation through the SMBv1 weakness covered by MS17-010. Its mitigation guidance recommends applying the update, considering disabling SMBv1 when patching is not possible, and blocking unnecessary SMB traffic at network boundaries. It warns that disabling or blocking SMB can disrupt access to legitimate shared resources.</p>
+<p><strong>Source:</strong> CISA/US-CERT, *Indicators Associated With WannaCry Ransomware*, initial post 12 May 2017; updated 7 June 2018, analysis and recommended mitigation sections.</p>
+<p><strong>URL:</strong> https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware</p>
+<p><strong>Evidence boundary:</strong> Supports the propagation mechanism and relevant controls. It does not establish an initial infection route for every organisation. Do not assume a phishing email was the entry point.</p>
+<h3>W3 — Documented service impact, including an estimate</h3>
+<p>The UK National Audit Office reports that WannaCry, released worldwide on 12 May 2017, encrypted data on infected computers and demanded payment. For NHS England, it records 6,912 identified cancelled appointments and an estimated total of over 19,000. It notes gaps in the available cancellation information.</p>
+<p><strong>Source:</strong> UK National Audit Office, *Investigation: WannaCry cyber attack and the NHS*, 27 October 2017, report summary and key findings.</p>
+<p><strong>URL:</strong> https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/</p>
+<p><strong>Evidence boundary:</strong> “Over 19,000” is an estimate for cancelled appointments, not a precise count, an infection count or a worldwide total.</p>
+<h3>W4 — Governance and verification gap</h3>
+<p>The National Audit Office reports that NHS Digital issued critical patching alerts in March and April 2017. Before 12 May, the Department of Health had no formal mechanism for assessing whether local NHS organisations had complied with that advice and were prepared for an attack.</p>
+<p><strong>Source:</strong> UK National Audit Office investigation above, findings on warnings and preparedness.</p>
+<p><strong>URL:</strong> https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/</p>
+<p><strong>Evidence boundary:</strong> This supports a compliance-verification gap, not a claim that every NHS machine had the same configuration or that all disruption resulted from a single local decision.</p>
+<h2>Recommended Claim Pattern</h2>
+<p><strong>Fact:</strong> [What excerpt ID establishes.]</p>
+<p><strong>Interpretation:</strong> [How that fact supports your control choice.]</p>
+<p><strong>Limit:</strong> [What the control does not guarantee.]</p>
+<p><strong>Uncertainty:</strong> [What these excerpts cannot establish, and evidence needed to resolve it.]</p>
+<p>No exploit reproduction, credential testing, malware samples, real logs or personal data are needed.</p></main></body></html>

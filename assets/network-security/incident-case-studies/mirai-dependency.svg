@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="title desc">
+<title id="title">Mirai recruitment and Dyn dependency impact</title><desc id="desc">Default credentials enable IoT recruitment into a botnet. Attack traffic disrupts Dyn DNS, affecting users of dependent sites. Device security and upstream availability controls address different stages.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="#41678c"/></marker></defs>
+<rect width="760" height="380" rx="14" fill="#f0f6ff"/>
+<g font-family="Arial,sans-serif" fill="#17283e" text-anchor="middle">
+<text x="380" y="36" font-size="21" font-weight="bold">One chain, two defensive jobs</text>
+<g fill="white" stroke="#c1d8ee"><rect x="25" y="70" width="200" height="90" rx="9"/><rect x="280" y="70" width="200" height="90" rx="9"/><rect x="535" y="70" width="200" height="90" rx="9"/><rect x="280" y="220" width="200" height="75" rx="9"/></g>
+<g font-size="17" font-weight="bold"><text x="125" y="105">IoT devices</text><text x="380" y="105">Botnet</text><text x="635" y="105">Dyn DNS</text><text x="380" y="249">Dependent sites</text></g>
+<g font-size="15"><text x="125" y="132">Default credentials</text><text x="380" y="132">Compromised devices</text><text x="635" y="132">Service disrupted</text><text x="380" y="276">Access disrupted</text></g>
+<g stroke="#41678c" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M225 115H278"/><path d="M480 115H533"/><path d="M635 160V194H380V218"/></g>
+<text x="125" y="199" font-size="14" fill="#1c4166">Reduce recruitment</text><text x="635" y="249" font-size="14" fill="#1c4166">Reduce outage impact</text>
+<text x="380" y="340" font-size="16">DNS disruption does not prove every website was infected.</text>
+</g></svg>
